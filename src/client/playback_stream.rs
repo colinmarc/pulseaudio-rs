@@ -80,7 +80,7 @@ impl PlaybackStream {
             .handle
             .roundtrip_ack(protocol::Command::SetPlaybackStreamName(
                 protocol::SetStreamNameParams {
-                    index: self.0.info.stream_index,
+                    index: self.0.info.channel,
                     name,
                 },
             ))

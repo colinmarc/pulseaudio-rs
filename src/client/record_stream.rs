@@ -76,7 +76,7 @@ impl RecordStream {
             .handle
             .roundtrip_ack(protocol::Command::SetRecordStreamName(
                 protocol::SetStreamNameParams {
-                    index: self.0.info.stream_index,
+                    index: self.0.info.channel,
                     name,
                 },
             ))
