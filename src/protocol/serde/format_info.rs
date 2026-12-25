@@ -25,7 +25,10 @@ pub enum FormatEncoding {
     DtsIec61937 = 5,
     /// MPEG-2 AAC data encapsulated in IEC 61937 header/padding. \since 4.0
     Mpeg2Iec61937 = 6,
-    // TODO extensible
+    /// Dolby TrueHD data encapsulated in IEC 61937 header/padding. \since 13.0
+    TruehdIec61937 = 7,
+    /// DTS-HD Master Audio data encapsulated in IEC 61937 header/padding. \since 13.0
+    DtshdIec61937 = 8,
 }
 
 /// Sample encoding info.
@@ -83,6 +86,20 @@ mod tests {
 
     #[test]
     fn format_info_serde() -> anyhow::Result<()> {
-        test_serde(&FormatInfo::new(FormatEncoding::Ac3Iec61937))
+        test_serde(&FormatInfo::new(FormatEncoding::Ac3Iec61937))?;
+        test_serde(&FormatInfo::new(FormatEncoding::TruehdIec61937))?;
+        test_serde(&FormatInfo::new(FormatEncoding::DtshdIec61937))
+    }
+
+    #[test]
+    fn format_encoding_wire_values() {
+        assert_eq!(
+            FormatEncoding::from_u8(7),
+            Some(FormatEncoding::TruehdIec61937)
+        );
+        assert_eq!(
+            FormatEncoding::from_u8(8),
+            Some(FormatEncoding::DtshdIec61937)
+        );
     }
 }
